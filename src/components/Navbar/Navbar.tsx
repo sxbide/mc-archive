@@ -1,0 +1,70 @@
+import './Navbar.css';
+import { Icon } from '@iconify/react';
+import { motion, useScroll } from 'motion/react';
+
+
+function Navbar() {
+
+    return (
+        <motion.nav
+            className="navbar"
+            initial={{ y: -80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 80, damping: 12 }}
+        >
+            <motion.div
+                className="mark"
+                initial="hidden"
+                animate="visible"
+                variants={{
+                    hidden: {},
+                    visible: {
+                        transition: { staggerChildren: 0.1 }
+                    }
+                }}
+            >
+                <motion.div
+                    className="icon"
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                >
+                    <Icon icon='eos-icons:abstract' />
+                </motion.div>
+
+                <motion.h1
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: 0.2 }}
+                >
+                    mc-archive
+                </motion.h1>
+            </motion.div>
+
+            <motion.div
+                className="other"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: 0.4 }}
+            >
+                <motion.a
+                    className="submit"
+                    href="#request"
+                >
+                    <Icon icon='mdi:hand-clap' />
+                    Request Map
+                </motion.a>
+                <motion.a
+                    className="discord"
+                    href="https://discord.gg/8Z2c7b6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Icon icon='ic:baseline-discord' />
+                </motion.a>
+            </motion.div>
+        </motion.nav>
+    );
+}
+
+export default Navbar;

@@ -1,0 +1,348 @@
+.homepage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.homepage .background {
+    position: absolute;
+    top: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: 53%;
+    height: 100vh;
+    background-image: url('../../../public/assets/dvcUQX74Mh8wmjKmhIoM2Yli4.png');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0.2;
+    filter: grayscale(100%);
+}
+
+.homepage .home-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-header .other {
+    display: flex;
+    flex-direction: column;
+    align-items: center;        
+}
+
+@media (max-width: 768px) {
+    .home-header .other {
+        display: none;
+    }
+}
+
+
+.homepage header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    height: 300px;
+}
+
+.homepage header .interaction {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.homepage header .interaction input {
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background-color: transparent;
+    color: white;
+    width: 40%;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.homepage header .interaction input:focus {
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.507);
+}
+
+.homepage header .interaction button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    outline: none;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.homepage header .interaction button:hover {
+    opacity: 0.5;
+}
+
+.homepage header h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.homepage header h2 {
+    font-size: 18px;
+    color: oklch(70.7% .022 261.325);
+    font-weight: 400;
+}
+
+.maps-overview-header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.maps-overview-header h2 {
+    font-size: 16px;
+    color: oklch(70.7% .022 261.325);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.maps-table {
+    width: 100%;
+    border-collapse: unset;
+    border-spacing: 0;
+    border-radius: 12px;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+
+}
+
+
+.maps-table th,
+.maps-table td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.047);
+}
+
+.map-name {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+
+.map-thumbnail img {
+    width: 150px;
+}
+
+.actions button {
+    background-color: #1f1f1f;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    margin-right: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.actions button.download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(88, 101, 242, 0.527);
+    border: 2px solid rgb(68, 82, 238);
+    color: rgb(255, 255, 255);
+    padding: 0px 15px;
+    border-radius: 8px;
+    font-weight: 530;
+    height: 35px;
+}
+
+.actions button.preview {
+    background-color: #374151;
+}
+
+.actions button:hover {
+    opacity: 0.9;
+}
+
+
+.homepage section {
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 5rem;
+}
+
+/* Request Map */
+
+.request-map {
+    display: flex;
+    flex-direction: column;
+}
+
+.request-map form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 500px;
+}
+
+.request-map .content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.request-map .content .captcha {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: left;
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .request-map .content {
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .request-map form {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+}
+
+.request-map .other {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    width: 50%;
+}
+
+@media (max-width: 768px) {
+    .request-map .other {
+        width: 95%;
+        padding: 15px
+    }
+}
+
+.request-map .other .request-map-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-top: 10px;
+    padding-bottom: 20px;
+}
+
+.request-map .other .request-map-header svg {
+    fill: rgba(88, 101, 242, 0.527);
+    stroke: rgb(88, 101, 242);
+    stroke-width: 2;
+}
+
+
+.request-map .other .request-map-header h1 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.request-map .other .request-map-header svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.request-map .other ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+}
+
+.request-map .other ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.request-map .other ul li .dot {
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.89);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    margin-left: 4px;
+}
+
+.request-map .other ul li p {
+    opacity: 0.6;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.4;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.request-map form input {
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background-color: transparent;
+    color: white;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.request-map form input:focus {
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.507);
+}
+
+.request-map form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    outline: none;
+    border: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+
+}
+
+.request-map-header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.request-map-header h2 {
+    font-size: 16px;
+    color: oklch(70.7% .022 261.325);
+    margin-bottom: 20px;
+    font-weight: 400;
+}

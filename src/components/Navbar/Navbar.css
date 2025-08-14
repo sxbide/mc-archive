@@ -1,0 +1,123 @@
+nav.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav.navbar .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 70px;
+}
+
+nav.navbar .mark h1 {
+    font-weight: 600;
+}
+
+nav.navbar .mark .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 12px;
+    padding: 5px;
+}
+
+nav.navbar .mark .icon svg {
+    animation: rotate 10s linear infinite;
+    border-radius: 50%;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+nav.navbar .mark svg {
+    width: 24px;
+    height: 24px;
+    color: black;
+}
+
+nav.navbar .links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* * {
+    outline: 1px solid red;
+} */
+
+nav.navbar .links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 15px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+nav.navbar .links a:hover {
+    opacity: 1;
+}
+
+nav.navbar .other {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+nav.navbar .other a {
+    display: flex;
+    gap: 5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+nav.navbar .other a svg {
+    width: 21px;
+    height: 21px;
+}
+
+nav.navbar .other .submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(255, 255, 255);
+    color: black;
+    padding: 0px 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    height: 35px;
+}
+
+
+nav.navbar .other a:hover {
+    opacity: 0.5;
+}
+
+nav.navbar .other .discord {
+    width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(88, 101, 242, 0.527);
+    border: 2px solid rgb(88, 101, 242);
+    color: white;
+    padding: 10px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+    height: 15px;
+
+}
