@@ -1,6 +1,7 @@
 import './Navbar.css';
 import { Icon } from '@iconify/react';
 import { motion, useScroll } from 'motion/react';
+import { Link } from 'react-router-dom';
 
 
 function Navbar() {
@@ -40,6 +41,23 @@ function Navbar() {
                     mc-archive
                 </motion.h1>
             </motion.div>
+
+            {/* <div className="links">
+                <motion.a
+                    className="home"
+                    href="/"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: 0.2 }}
+                >
+                    Home
+                </motion.a>
+                <Link
+                    className="maps"
+                    to="/maps">
+                    Maps
+                </Link>
+            </div> */}
 
             <motion.div
                 className="other"

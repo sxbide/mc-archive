@@ -4,13 +4,16 @@ import type React from "react"
 
 import * as motion from "motion/react-client"
 import { useState } from "react"
-import { Icon } from "@iconify/react"
+
+
 
 interface DragLockDirectionProps {
-  /** Size of the draggable icon in pixels */
-  iconSize?: number
-  /** Color of the icon */
-  iconColor?: string
+  /** Width of the draggable box in pixels */
+  boxSize?: number
+  /** Color of the box border */
+  boxColor?: string
+  /** Background color of the box */
+  boxBackground?: string
   /** Length of the direction indicator lines in pixels */
   lineLength?: number
   /** Color of the direction indicator lines */
@@ -28,10 +31,11 @@ interface DragLockDirectionProps {
 }
 
 export default function DragLockDirection({
-  iconSize = 52,
-  iconColor = "#ffffff",
-  lineLength = 250,
-  lineColor = "#ffffff",
+  boxSize = 52,
+  boxColor = "#ffffff",
+  boxBackground = "rgba(255, 255, 255, 0.12)",
+  lineLength = 240,
+  lineColor = "#ffffffff",
   inactiveOpacity = 0.3,
   activeOpacity = 1,
   className = "",
@@ -49,13 +53,14 @@ export default function DragLockDirection({
     setActiveDirection(null)
     onDragEnd?.()
   }
-  const iconStyle: React.CSSProperties = {
-    fontSize: iconSize,
-    color: iconColor,
-    cursor: "grab",
-    opacity: 0.5,
-  }
 
+  const boxStyle: React.CSSProperties = {
+    width: boxSize,
+    height: boxSize,
+    border: `1px solid ${boxColor}`,
+    backgroundColor: boxBackground,
+    cursor: "grab",
+  }
 
   const horizontalLineStyle: React.CSSProperties = {
     width: lineLength,
@@ -101,6 +106,7 @@ export default function DragLockDirection({
         style={verticalLineStyle}
       />
 
+      {/* Draggable box */}
       <motion.div
         drag
         dragDirectionLock
@@ -110,10 +116,8 @@ export default function DragLockDirection({
         dragTransition={{ bounceStiffness: 500, bounceDamping: 15 }}
         dragElastic={0.2}
         whileDrag={{ cursor: "grabbing" }}
-        style={{ gridArea: "1 / 1", alignSelf: "center", justifySelf: "center" }}
-      >
-        <Icon icon="eos-icons:abstract" style={iconStyle} />
-      </motion.div>
+        style={{ ...boxStyle, gridArea: "1 / 1", alignSelf: "center", justifySelf: "center" }}
+      />
     </div>
   )
 }
