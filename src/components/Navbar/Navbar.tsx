@@ -70,16 +70,16 @@ function Navbar() {
                     href="#request"
                 >
                     <Icon icon='charm:git-request' />
-                    Request Map
+                    Request map for the archive
                 </motion.a>
-                <motion.a
+                {/* <motion.a
                     className="discord"
                     href="https://discord.gg/8Z2c7b6"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
                     <Icon icon='ic:baseline-discord' />
-                </motion.a>
+                </motion.a> */}
             </motion.div>
         </motion.nav>
     );

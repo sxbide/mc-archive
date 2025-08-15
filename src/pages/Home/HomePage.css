@@ -5,19 +5,23 @@
     align-items: center;
 }
 
+/* * {
+    outline: 1px solid red;
+} */
+
 .homepage .background {
     position: fixed;
     top: 0;
     margin-left: auto;
     margin-right: auto;
-    width: 100%;
+    width: 65%;
     height: 100vh;
     background-image: url('../../../public/assets/dvcUQX74Mh8wmjKmhIoM2Yli4.png');
     background-size: cover;
     background-position: center;
     z-index: -1;
     opacity: 0.2;
-    filter: grayscale(100%);
+    /* filter: grayscale(100%); */
 }
 
 .homepage .home-header {
@@ -61,11 +65,12 @@
 
 .maps-overview-header .interaction input {
     padding: 10px;
+    /* outline: transparent; */
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     background-color: transparent;
     color: white;
-    width: 40%;
+    width: 44%;
     font-size: 13px;
     transition: all 0.3s ease;
 }
@@ -76,25 +81,32 @@
 }
 
 .maps-overview-header .interaction button {
+    width: fit-content;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(255, 255, 255);
-    color: black;
-    padding: 10px 20px;
+    background-color: rgb(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.212);
+    color: white;
+    padding: 6px;
     border-radius: 8px;
     font-weight: 500;
-    outline: none;
-    border: none;
-    transition: all 0.3s ease;
-    font-family: 'Inter';
-    font-size: 14px;
+}
+
+.maps-overview-header .interaction button svg {
+    width: 21px;
+    height: 21px;
+    color: rgb(255, 255, 255);
+}
+
+.maps-overview-header .interaction button:hover svg {
+    animation: svgHop 0.5s ease-in-out infinite;
 }
 
 .maps-overview-header .interaction button:hover {
     &:hover {
         cursor: pointer;
-        background-color: rgba(255, 255, 255, 0.725);
+        background-color: rgb(255, 255, 255, 0.4);
     }
 }
 
@@ -130,7 +142,7 @@
     font-family: 'Inter', sans-serif;
     border: 1px solid rgba(255, 255, 255, 0.107);
     border-radius: 16px;
-    height: 530.31px;
+    height: 53.31px;
 }
 
 .maps-table th {
@@ -165,6 +177,7 @@
 }
 
 .maps-table td {
+    text-align: center;
     padding: 15px;
     /* padding-top: 20px; */
     margin-top: 15px;
@@ -181,13 +194,14 @@
 .map-name {
     display: flex;
     align-items: center;
+    /* justify-content: center; */
     gap: 20px;
     font-size: 16px;
     font-weight: 500;
 }
 
 .map-thumbnail img {
-    width: 120px;
+    width: 130px;
     border-radius: 6px;
     object-fit: cover;
     transition: transform 0.3s ease;
@@ -199,10 +213,11 @@
 
 .actions {
     display: flex;
-    gap: 10px;
+    justify-content: center;
+    /* gap: 10px; */
 }
 
-.actions button {
+.actions a {
     border: none;
     cursor: pointer;
     font-size: 14px;
@@ -212,15 +227,16 @@
     transition: all 0.2s ease;
 }
 
-.actions button.download {
+.actions a.download {
     font-family: 'Inter';
     background-color: rgb(255, 255, 255);
     border: 2px solid rgb(255, 255, 255);
     color: black;
     border: none;
-    height: 36px;
+    height: 18px;
     font-size: 13px;
     font-weight: 500;
+    text-decoration: none;
 
     &:hover {
         background-color: rgba(255, 255, 255, 0.725);
@@ -287,6 +303,11 @@
         flex-direction: column;
         width: 100%;
     }
+
+    .maps-overview-header .interaction input {
+        width: 100%;
+    }
+
 
 }
 
@@ -386,7 +407,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.295);
     color: black;
     padding: 10px 20px;
     border-radius: 8px;
@@ -395,10 +416,11 @@
     border: none;
     transition: all 0.3s ease;
     font-weight: 500;
+    cursor: no-drop;
 
     &:hover {
-        cursor: pointer;
-        background-color: rgba(255, 255, 255, 0.725);
+        cursor: no-drop;
+        /* background-color: rgba(255, 255, 255, 0.325); */
     }
 
 }

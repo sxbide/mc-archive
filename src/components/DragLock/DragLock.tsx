@@ -31,9 +31,9 @@ interface DragLockDirectionProps {
 }
 
 export default function DragLockDirection({
-  boxSize = 52,
+  boxSize = 42,
   boxColor = "#ffffff",
-  boxBackground = "rgba(255, 255, 255, 0.12)",
+  boxBackground = "rgba(255, 255, 255, 0.07)",
   lineLength = 240,
   lineColor = "#ffffffff",
   inactiveOpacity = 0.3,

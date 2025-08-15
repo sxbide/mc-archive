@@ -2,11 +2,39 @@
 
 import "./HomePage.css"
 
-import { motion } from "motion/react"
+import { motion } from "framer-motion"
 import { Icon } from "@iconify/react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 import DragLock from "../../components/DragLock/DragLock.tsx"
+
+const LoadingDots = () => {
+  return (
+    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "4px", padding: "2rem" }}>
+      {[0, 1, 2].map((i) => (
+        <motion.div
+          key={i}
+          style={{
+            width: "8px",
+            height: "8px",
+            backgroundColor: "#888",
+            borderRadius: "50%",
+          }}
+          animate={{
+            y: [0, -5, 0],
+            opacity: [0.5, 1, 0.5],
+          }}
+          transition={{
+            duration: 0.6,
+            repeat: Number.POSITIVE_INFINITY,
+            delay: i * 0.1,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+    </div>
+  )
+}
 
 function HomePage() {
   const [captcha, setCaptcha] = useState("")
@@ -16,6 +44,8 @@ function HomePage() {
   const [searchTerm, setSearchTerm] = useState("")
   const [fullscreenImage, setFullscreenImage] = useState(null)
   const mapsPerPage = 4
+  const [maps, setMaps] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
 
   const generateCaptcha = () => {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -48,65 +78,41 @@ function HomePage() {
     setFullscreenImage(null)
   }
 
-  const maps = [
-    {
-      name: "ClayMC.net - Lobby",
-      version: "v2.1.0",
-      creator: "CityBuilder",
-      category: "Creative",
-      uploadDate: "2025-08-14",
-      size: "512.12 MB",
-      downloads: 5421,
-      keywords: ["claymc", "lobby", "creative", "spawn"],
-      preview:
-        "https://cdn.discordapp.com/attachments/1226177563429175316/1389677252505239612/image.png?ex=689ed68b&is=689d850b&hm=9205851fec99ae6982034e947c666576d78307c86a13e31ce5ea23acf51ffd9b&",
-    },
-    {
-      name: "Laby.net - Lobby",
-      version: "v1.5.2",
-      creator: "MapMaster",
-      category: "PvP",
-      uploadDate: "2025-08-13",
-      size: "256.45 MB",
-      downloads: 12,
-      keywords: ["labynet", "lobby", "pvp", "spawn"],
-      preview:
-        "https://images-ext-1.discordapp.net/external/UX1YMgy6pqzcgGdIiUMgffzCKEL3CmUwSnolXEVHE08/https/pbs.twimg.com/media/GyPM169WkAEMY6G.jpg%3Alarge?format=webp&width=1552&height=873",
-    },
-    {
-      name: "Beoto.net - Bedwars Lobby",
-      version: "v1.5.2",
-      creator: "MapMaster",
-      category: "PvP",
-      uploadDate: "2025-08-13",
-      size: "256.45 MB",
-      downloads: 283912,
-      keywords: ["beoto", "bedwars", "pvp", "battle"],
-      preview:
-        "https://media.discordapp.net/attachments/1396634213825908876/1396634214153195632/image.png?ex=689f1938&is=689dc7b8&hm=7e4dda2a4503a660acd2f8ea56c3f2af6346ad88510defe21dd656f24d352b55&=&format=webp&quality=lossless&width=1348&height=830",
-    },
-    {
-      name: "Brome.com - Factions Map",
-      version: "v1.5.2",
-      creator: "MapMaster",
-      category: "PvP",
-      uploadDate: "2025-08-13",
-      size: "256.45 MB",
-      downloads: 283912,
-      keywords: ["brome", "factions", "pvp", "battle"],
-      preview:
-        "https://media.discordapp.net/attachments/1391175322854097016/1391175458028126259/Screenshot_2025-07-04_234316.png?ex=689fac9b&is=689e5b1b&hm=07856fccee8a2b16ed4985604b5c2cfb7025ec1d0049b39a0cf26a8e91f96eb7&=&format=webp&quality=lossless&width=1502&height=873",
+
+  const fetchMaps = async () => {
+    setIsLoading(true)
+    try {
+      const response = await fetch(
+        `https://raw.githubusercontent.com/sxbide/mc-archive-data/refs/heads/main/servers.json`,
+      )
+      const data = await response.json()
+      setMaps(data)
+    } catch (err) {
+      console.error(err)
+    } finally {
+      setIsLoading(false)
     }
-  ]
+  };
+
+  useEffect(() => {
+    fetchMaps();
+  }, []);
+
+  const refreshMaps = () => {
+    fetchMaps()
+  }
 
   const filteredMaps = maps.filter((map) => {
     if (!searchTerm) return true
     const searchLower = searchTerm.toLowerCase()
+
     return (
-      map.name.toLowerCase().includes(searchLower) ||
-      map.creator.toLowerCase().includes(searchLower) ||
-      map.category.toLowerCase().includes(searchLower) ||
-      map.keywords.some((keyword) => keyword.toLowerCase().includes(searchLower))
+      (map?.name && map.name.toLowerCase().includes(searchLower)) ||
+      (map?.creator && map.creator.toLowerCase().includes(searchLower)) ||
+      (map?.category && map.category.toLowerCase().includes(searchLower)) ||
+      (map?.keywords &&
+        Array.isArray(map.keywords) &&
+        map.keywords.some((keyword) => keyword && keyword.toLowerCase().includes(searchLower)))
     )
   })
 
@@ -121,7 +127,7 @@ function HomePage() {
   }
 
   const goToPage = (page) => {
-    setCurrentPage(page);
+    setCurrentPage(page)
   }
 
   const goToPrevious = () => {
@@ -161,8 +167,8 @@ function HomePage() {
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="home-header"
-      >
+        className="home-header">
+
         <div className="content">
           <h1>
             {title.split(" ").map((word, i) => (
@@ -179,7 +185,7 @@ function HomePage() {
             ))}
           </h1>
           <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
-            A central vault for various kinds of minecraft maps.
+            A forever bin for various kinds of minecraft maps.
           </motion.h2>
           <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
             This site is powered by the user-community.
@@ -204,8 +210,8 @@ function HomePage() {
           transition={{ delay: 1.6 }}
         >
           <motion.div className="maps-overview-header">
-            <motion.h1>Minecraft Maps</motion.h1>
-            <motion.h2>Browse and download incredible maps created by our community</motion.h2>
+            <motion.h1>All the maps</motion.h1>
+            <motion.h2>Browse and download incredible maps created by our community. <br />Click on the preview for a full-screen view.</motion.h2>
 
             <motion.div
               className="interaction"
@@ -219,7 +225,14 @@ function HomePage() {
                 value={searchTerm}
                 onChange={handleSearchChange}
               />
-              <button className="search-button">Search</button>
+              <button
+                className="refresh-button"
+                onClick={refreshMaps}
+                disabled={isLoading}
+                style={{ opacity: isLoading ? 0.6 : 1 }}
+              >
+                <Icon icon="tabler:reload" />
+              </button>
             </motion.div>
           </motion.div>
 
@@ -227,20 +240,22 @@ function HomePage() {
             <thead>
               <tr>
                 <th>Preview</th>
-                <th className="hide-on-small">Map Name</th>
+                <th className="hide-on-small">Map / Server Name</th>
                 <th className="hide-on-small">Upload Date</th>
-                <th className="hide-on-small">Downloads</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody>
-              {currentMaps.length === 0 ? (
+              {isLoading || maps.length === 0 ? (
                 <tr>
-                  <td colSpan={5} style={{ textAlign: "center", padding: "2rem" }}>
-                    <span
-                      className="mdi mdi-cross-circle-outline"
-                      style={{ fontSize: "2rem", color: "#888" }}
-                    ></span>
+                  <td colSpan={4} style={{ textAlign: "center", padding: "2rem" }}>
+                    <LoadingDots />
+                  </td>
+                </tr>
+              ) : currentMaps.length === 0 ? (
+                <tr>
+                  <td colSpan={4} style={{ textAlign: "center", padding: "2rem" }}>
+                    <span className="mdi mdi-cross-circle-outline" style={{ fontSize: "2rem", color: "#888" }}></span>
                   </td>
                 </tr>
               ) : (
@@ -257,119 +272,119 @@ function HomePage() {
                     </td>
                     <td className="hide-on-small">{map.name}</td>
                     <td className="hide-on-small">{map.uploadDate}</td>
-                    <td className="hide-on-small">{map.downloads.toLocaleString()}</td>
                     <td className="actions">
-                      <button className="download">Download</button>
+                      <a className="download" href={map.downloadLink} target="_blank" rel="noopener noreferrer">Download</a>
                     </td>
                   </tr>
                 ))
               )}
             </tbody>
-
           </motion.table>
 
-          {totalPages > 0 && (
-            <motion.div
-              className="pagination"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2.2 }}
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "0.5rem",
-                marginTop: "2rem",
-                padding: "1rem",
-              }}
-            >
-              <motion.button
-                onClick={goToPrevious}
-                disabled={currentPage === 1}
-                whileHover={{ scale: currentPage === 1 ? 1 : 1.05 }}
-                whileTap={{ scale: currentPage === 1 ? 1 : 0.95 }}
-                style={{
-                  padding: "0.5rem 1rem",
-                  border: "1px solid #374151",
-                  borderRadius: "0.375rem",
-                  backgroundColor: currentPage === 1 ? "#000000ff" : "#000000ff",
-                  color: currentPage === 1 ? "#6b7280" : "#f9fafb",
-                  cursor: currentPage === 1 ? "not-allowed" : "pointer",
-                  fontSize: "0.875rem",
-                  fontWeight: "500",
-                  transition: "all 0.2s",
-                }}
-              >
-                Previous
-              </motion.button>
-
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                <motion.button
-                  key={page}
-                  onClick={() => goToPage(page)}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  style={{
-                    padding: "0.5rem 0.75rem",
-                    border: "1px solid #374151",
-                    borderRadius: "0.375rem",
-                    backgroundColor: currentPage === page ? "#ffffffff" : "#000000ff",
-                    color: currentPage === page ? "#000000ff" : "#f9fafb",
-                    cursor: "pointer",
-                    fontSize: "0.875rem",
-                    fontWeight: "500",
-                    minWidth: "2.5rem",
-                    transition: "all 0.2s",
-                  }}
-                >
-                  {page}
-                </motion.button>
-              ))}
-
-              <motion.button
-                onClick={goToNext}
-                disabled={currentPage === totalPages}
-                whileHover={{ scale: currentPage === totalPages ? 1 : 1.05 }}
-                whileTap={{ scale: currentPage === totalPages ? 1 : 0.95 }}
-                style={{
-                  padding: "0.5rem 1rem",
-                  border: "1px solid #374151",
-                  borderRadius: "0.375rem",
-                  backgroundColor: currentPage === totalPages ? "#000000ff" : "#000000ff",
-                  color: currentPage === totalPages ? "#6b7280" : "#f9fafb",
-                  cursor: currentPage === totalPages ? "not-allowed" : "pointer",
-                  fontSize: "0.875rem",
-                  fontWeight: "500",
-                  transition: "all 0.2s",
-                }}
-              >
-                Next
-              </motion.button>
-            </motion.div>
-          )}
 
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 2.4 }}
+            className="pagination"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.2 }}
             style={{
-              textAlign: "center",
-              marginTop: "1rem",
-              color: "#9ca3af",
-              fontSize: "0.875rem",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "0.5rem",
+              marginTop: "2rem",
+              padding: "1rem",
             }}
           >
-            {filteredMaps.length > 0 ? (
-              <>
-                Showing {startIndex + 1}-{Math.min(endIndex, filteredMaps.length)} of {filteredMaps.length} maps
-                {searchTerm && ` (filtered from ${maps.length} total)`}
-              </>
-            ) : searchTerm ? (
-              `No maps found matching "${searchTerm}"`
-            ) : (
-              "No maps available"
-            )}
+            <motion.button
+              onClick={goToPrevious}
+              disabled={currentPage === 1}
+              whileHover={{ scale: currentPage === 1 ? 1 : 1.05 }}
+              whileTap={{ scale: currentPage === 1 ? 1 : 0.95 }}
+              style={{
+                padding: "0.5rem 1rem",
+                border: "1px solid #374151",
+                borderRadius: "0.375rem",
+                backgroundColor: currentPage === 1 ? "#000000ff" : "#000000ff",
+                color: currentPage === 1 ? "#6b7280" : "#f9fafb",
+                cursor: currentPage === 1 ? "not-allowed" : "pointer",
+                fontSize: "0.875rem",
+                fontWeight: "500",
+                transition: "all 0.2s",
+              }}
+            >
+              Previous
+            </motion.button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <motion.button
+                key={page}
+                onClick={() => goToPage(page)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                style={{
+                  padding: "0.5rem 0.75rem",
+                  border: "1px solid #374151",
+                  borderRadius: "0.375rem",
+                  backgroundColor: currentPage === page ? "#ffffffff" : "#000000ff",
+                  color: currentPage === page ? "#000000ff" : "#f9fafb",
+                  cursor: "pointer",
+                  fontSize: "0.875rem",
+                  fontWeight: "500",
+                  minWidth: "2.5rem",
+                  transition: "all 0.2s",
+                }}
+              >
+                {page}
+              </motion.button>
+            ))}
+
+            <motion.button
+              onClick={goToNext}
+              disabled={currentPage === totalPages}
+              whileHover={{ scale: currentPage === totalPages ? 1 : 1.05 }}
+              whileTap={{ scale: currentPage === totalPages ? 1 : 0.95 }}
+              style={{
+                padding: "0.5rem 1rem",
+                border: "1px solid #374151",
+                borderRadius: "0.375rem",
+                backgroundColor: currentPage === totalPages ? "#000000ff" : "#000000ff",
+                color: currentPage === totalPages ? "#6b7280" : "#f9fafb",
+                cursor: currentPage === totalPages ? "not-allowed" : "pointer",
+                fontSize: "0.875rem",
+                fontWeight: "500",
+                transition: "all 0.2s",
+              }}
+            >
+              Next
+            </motion.button>
           </motion.div>
+
+
+          {!isLoading && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 2.4 }}
+              style={{
+                textAlign: "center",
+                marginTop: "1rem",
+                color: "#9ca3af",
+                fontSize: "0.875rem",
+              }}
+            >
+              {filteredMaps.length > 0 ? (
+                <>
+                  Showing {startIndex + 1}-{Math.min(endIndex, filteredMaps.length)} of {filteredMaps.length} maps
+                  {searchTerm && ` (filtered from ${maps.length} total)`}
+                </>
+              ) : searchTerm ? (
+                `No maps found matching "${searchTerm}"`
+              ) : (
+                "No maps available"
+              )}
+            </motion.div>
+          )}
         </motion.div>
       </section>
 
@@ -414,7 +429,9 @@ function HomePage() {
                 />
               </motion.div>
 
-              <motion.button type="submit">Submit your request</motion.button>
+              <motion.button type="submit" disabled>
+                Submit your request
+              </motion.button>
             </motion.form>
 
             <motion.div className="other">
@@ -515,7 +532,6 @@ function HomePage() {
                 boxShadow: "0 10px 30px rgba(0, 0, 0, 0.5)",
               }}
             />
-
           </motion.div>
         </motion.div>
       )}
