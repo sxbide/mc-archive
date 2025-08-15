@@ -87,10 +87,15 @@
     outline: none;
     border: none;
     transition: all 0.3s ease;
+    font-family: 'Inter';
+    font-size: 14px;
 }
 
 .maps-overview-header .interaction button:hover {
-    opacity: 0.5;
+    &:hover {
+        cursor: pointer;
+        background-color: rgba(255, 255, 255, 0.725);
+    }
 }
 
 .homepage header h1 {
@@ -141,6 +146,18 @@
     background: transparent;
 }
 
+.maps-table.align-top th,
+.maps-table.align-top td {
+    vertical-align: top;
+}
+
+.maps-table.align-middle th,
+.maps-table.align-middle td {
+    vertical-align: middle;
+}
+
+
+
 .maps-table thead tr {
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
@@ -149,11 +166,10 @@
 
 .maps-table td {
     padding: 15px;
-}
-
-.maps-table td.actions {
+    /* padding-top: 20px; */
     margin-top: 15px;
 }
+
 
 @media (max-width: 768px) {
     .maps-table .hide-on-small {
@@ -197,12 +213,18 @@
 }
 
 .actions button.download {
+    font-family: 'Inter';
     background-color: rgb(255, 255, 255);
     border: 2px solid rgb(255, 255, 255);
     color: black;
     border: none;
     height: 36px;
+    font-size: 13px;
     font-weight: 500;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.725);
+    }
 }
 
 .actions button.preview {
@@ -210,10 +232,6 @@
     color: #e5e7eb;
 }
 
-.actions button:hover {
-    opacity: 0.85;
-    transform: translateY(-1px);
-}
 
 .maps-table td:not(:last-child) {
     border-right: 1px solid rgba(255, 255, 255, 0.05);
@@ -271,6 +289,7 @@
     }
 
 }
+
 .request-map .other {
     display: flex;
     flex-direction: column;
@@ -376,6 +395,11 @@
     border: none;
     transition: all 0.3s ease;
     font-weight: 500;
+
+    &:hover {
+        cursor: pointer;
+        background-color: rgba(255, 255, 255, 0.725);
+    }
 
 }
 

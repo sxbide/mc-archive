@@ -38,7 +38,7 @@ function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, delay: 0.2 }}
                 >
-                    mc-archive
+                    
                 </motion.h1>
             </motion.div>
 
@@ -69,7 +69,7 @@ function Navbar() {
                     className="submit"
                     href="#request"
                 >
-                    <Icon icon='mdi:hand-clap' />
+                    <Icon icon='charm:git-request' />
                     Request Map
                 </motion.a>
                 <motion.a

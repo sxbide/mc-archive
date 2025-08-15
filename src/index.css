@@ -38,10 +38,7 @@ body::before {
   margin-top: auto;
 }
 
-button:hover {
-  cursor: pointer;
-  opacity: 0.6;
-}
+
 
 
 h1,

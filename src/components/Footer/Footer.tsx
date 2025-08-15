@@ -12,8 +12,13 @@ function Footer() {
             transition={{ delay: 2.9 }}>
             <div className="container">
                 <p className="text-center">
-                    &copy; {new Date().getFullYear()} | the minecraft archive
+                    {new Date().toLocaleDateString('en-US', {
+                        month: '2-digit',
+                        day: '2-digit',
+                        year: 'numeric'
+                    }).replace(/\//g, '-')}
                 </p>
+
             </div>
         </motion.footer>
     )

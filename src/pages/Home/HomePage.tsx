@@ -96,18 +96,6 @@ function HomePage() {
       keywords: ["brome", "factions", "pvp", "battle"],
       preview:
         "https://media.discordapp.net/attachments/1391175322854097016/1391175458028126259/Screenshot_2025-07-04_234316.png?ex=689fac9b&is=689e5b1b&hm=07856fccee8a2b16ed4985604b5c2cfb7025ec1d0049b39a0cf26a8e91f96eb7&=&format=webp&quality=lossless&width=1502&height=873",
-    },
-    {
-      name: "SandyMC - Waiting Lobby",
-      version: "v1.5.2",
-      creator: "MapMaster",
-      category: "PvP",
-      uploadDate: "2025-08-13",
-      size: "256.45 MB",
-      downloads: 283912,
-      keywords: ["sandymc", "waiting", "pvp", "lobby"],
-      preview:
-        "https://media.discordapp.net/attachments/1363398639472607264/1363398640181317693/2025-04-17_23.57.46.png?ex=689f7a2e&is=689e28ae&hm=7a8db87330426756841b2fc941e994e712323598bdddc2a8b867e119c9241120&=&format=webp&quality=lossless&width=1552&height=873",
     }
   ]
 
@@ -133,7 +121,7 @@ function HomePage() {
   }
 
   const goToPage = (page) => {
-    setCurrentPage(page)
+    setCurrentPage(page);
   }
 
   const goToPrevious = () => {
@@ -231,7 +219,7 @@ function HomePage() {
                 value={searchTerm}
                 onChange={handleSearchChange}
               />
-              <motion.button className="search-button">Search</motion.button>
+              <button className="search-button">Search</button>
             </motion.div>
           </motion.div>
 
@@ -271,7 +259,7 @@ function HomePage() {
                     <td className="hide-on-small">{map.uploadDate}</td>
                     <td className="hide-on-small">{map.downloads.toLocaleString()}</td>
                     <td className="actions">
-                      <motion.button className="download">Download</motion.button>
+                      <button className="download">Download</button>
                     </td>
                   </tr>
                 ))

@@ -94,30 +94,61 @@ nav.navbar .other .submit {
     align-items: center;
     justify-content: center;
     background-color: rgb(255, 255, 255);
-    border: 2px solid rgb(255, 255, 255);
     color: black;
     padding: 0px 15px;
     border-radius: 8px;
-    font-weight: 500;
+    font-weight: 550;
+    font-size: 13px;
     height: 35px;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.725);
+    }
+}
+
+nav.navbar .other .submit svg {
+    transition: all 0.3s ease-in-out;
 }
 
 
-nav.navbar .other a:hover {
-    opacity: 0.5;
-}
+
 
 nav.navbar .other .discord {
     width: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(88, 101, 242, 0.527);
-    border: 2px solid rgb(88, 101, 242);
+    background-color: rgba(107, 119, 253, 0.227);
+    border: 1px solid rgb(88, 101, 242);
     color: white;
     padding: 10px 10px;
     border-radius: 8px;
     font-weight: 500;
     height: 15px;
+}
 
+nav.navbar .other .discord svg {
+    color: rgb(88, 101, 242);
+}
+
+nav.navbar .other .discord:hover {
+    background-color: rgba(107, 119, 253, 0.4);
+}
+
+nav.navbar .other .discord:hover svg {
+    animation: svgHop 0.5s ease-in-out infinite;
+}
+
+@keyframes svgHop {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
 }
