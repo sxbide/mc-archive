@@ -2,9 +2,27 @@ import './Navbar.css';
 import { Icon } from '@iconify/react';
 import { motion, useScroll } from 'motion/react';
 import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
 
 
 function Navbar() {
+
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+
+    function toggleDarkMode() {
+        setIsDarkMode(!isDarkMode);
+
+        const html = document.documentElement;
+
+        if (!isDarkMode) {
+            html.classList.add("dark-mode");
+        } else {
+            html.classList.remove("dark-mode");
+        }
+    }
+
+
 
     return (
         <motion.nav
@@ -38,7 +56,7 @@ function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, delay: 0.2 }}
                 >
-                    
+
                 </motion.h1>
             </motion.div>
 
@@ -72,14 +90,24 @@ function Navbar() {
                     <Icon icon='charm:git-request' />
                     Request map for the archive
                 </motion.a>
-                {/* <motion.a
-                    className="discord"
-                    href="https://discord.gg/8Z2c7b6"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <Icon icon='ic:baseline-discord' />
-                </motion.a> */}
+
+
+                {
+                    isDarkMode ?
+                        <div
+                            className="discord"
+                            onClick={toggleDarkMode}>
+                            <Icon icon='mynaui:sun-solid' />
+                        </div>
+
+                        :
+                        <div
+                            className="discord"
+                            onClick={toggleDarkMode}>
+                            <Icon icon='mynaui:moon' />
+                        </div>
+                }
+
             </motion.div>
         </motion.nav>
     );

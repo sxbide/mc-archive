@@ -38,8 +38,20 @@ body::before {
   margin-top: auto;
 }
 
+html.dark-mode {
+  filter: invert(1) hue-rotate(180deg) brightness(1) contrast(1.1);
+}
 
-
+/* Counter the filter on all media elements */
+html.dark-mode img,
+html.dark-mode video,
+html.dark-mode canvas,
+html.dark-mode picture,
+html.dark-mode svg,
+html.dark-mode svg *,
+html.dark-mode [role="img"] {
+  filter: invert(1) hue-rotate(180deg) brightness(1) contrast(0.91) !important;
+}
 
 h1,
 h2 {
@@ -69,12 +81,11 @@ body::-webkit-scrollbar-track {
 body::-webkit-scrollbar-thumb {
   background: var(--sb-thumb-color);
   border-radius: 3px;
-  
+
 }
 
 @supports not selector(::-webkit-scrollbar) {
   body {
-    scrollbar-color: var(--sb-thumb-color)
-                     var(--sb-track-color);
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
   }
 }

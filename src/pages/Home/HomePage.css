@@ -14,7 +14,7 @@
     top: 0;
     margin-left: auto;
     margin-right: auto;
-    width: 65%;
+    width: 45%;
     height: 100vh;
     background-image: url('../../../public/assets/dvcUQX74Mh8wmjKmhIoM2Yli4.png');
     background-size: cover;
@@ -40,6 +40,12 @@
 @media (max-width: 768px) {
     .home-header .other {
         display: none;
+    }
+}
+
+@media (max-width: 1500px) {
+    .homepage .background {
+        width: 100%;
     }
 }
 
@@ -91,6 +97,8 @@
     padding: 6px;
     border-radius: 8px;
     font-weight: 500;
+    transition: all 0.3s ease-in-out;
+
 }
 
 .maps-overview-header .interaction button svg {

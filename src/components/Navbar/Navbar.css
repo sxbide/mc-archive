@@ -54,10 +54,6 @@ nav.navbar .links {
     gap: 20px;
 }
 
-/* * {
-    outline: 1px solid red;
-} */
-
 nav.navbar .links a {
     text-decoration: none;
     color: white;
@@ -118,21 +114,22 @@ nav.navbar .other .discord {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(107, 119, 253, 0.227);
-    border: 1px solid rgb(88, 101, 242);
+    background-color: rgba(255, 255, 255, 0.227);
+    border: 1px solid rgb(255, 255, 255, 0.4);
     color: white;
     padding: 10px 10px;
     border-radius: 8px;
     font-weight: 500;
     height: 15px;
+    transition: all 0.3s ease-in-out;
 }
 
 nav.navbar .other .discord svg {
-    color: rgb(88, 101, 242);
+    color: rgb(255, 255, 255);
 }
 
 nav.navbar .other .discord:hover {
-    background-color: rgba(107, 119, 253, 0.4);
+    background-color: rgba(255, 255, 255, 0.4);
 }
 
 nav.navbar .other .discord:hover svg {

@@ -265,6 +265,7 @@ function HomePage() {
                       <motion.img
                         src={map.preview}
                         alt={`Preview of ${map.name}`}
+                        className="preview-image"
                         whileHover={{ scale: 1.05 }}
                         onClick={() => openFullscreenImage(map.preview, map.name)}
                         style={{ cursor: "pointer" }}
